@@ -1,0 +1,86 @@
+version: 1.0
+
+language: nodejs
+node_version: "18"
+
+project_type: rest_api
+framework: express
+
+time_limit: 45
+score: 50
+difficulty: medium
+
+files:
+  readonly:
+    - package.json
+    - package-lock.json
+    - tests/
+  editable:
+    - models/
+    - handlers/
+    - validators/
+    - routes/
+    - app.js
+    - server.js
+
+build:
+  commands:
+    - npm install
+  timeout: 120
+
+test:
+  commands:
+    - npm test
+  timeout: 180
+  framework: jest
+  
+run:
+  commands:
+    - npm start
+  timeout: 30
+  port: 3000
+
+environment:
+  NODE_ENV: test
+  PORT: 3000
+
+resources:
+  memory: 512
+  cpu: 1
+  disk: 1024
+
+network:
+  outbound: false
+  ports:
+    - 3000
+
+security:
+  allow_network: false
+  allow_filesystem_write: true
+  allow_process_spawn: false
+
+grading:
+  test_cases: 10
+  points_per_test: 5
+  partial_credit: true
+  
+  categories:
+    - name: "Validation Logic"
+      weight: 40
+      tests: ["validation_*"]
+    - name: "Error Handling"
+      weight: 30  
+      tests: ["error_*"]
+    - name: "Data Integrity"
+      weight: 30
+      tests: ["data_*"]
+
+metadata:
+  title: "SmartMart Inventory Tracker - REST API Debugging"
+  description: "Debug inventory management API with validation, error handling, and data integrity issues"
+  tags: ["nodejs", "express", "rest-api", "debugging", "validation", "error-handling"]
+  focus_areas: ["concurrency control", "data integrity", "error handling", "business rules", "validation"]
+  
+  author: "HackerRank"
+  created: "2024-01-15"
+  updated: "2024-01-15"
